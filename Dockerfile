@@ -16,8 +16,8 @@ RUN curl -fsSL https://ngrok-agent.s3.amazonaws.com/ngrok.asc | \
 # Install engine CLIs
 RUN npm install -g @anthropic-ai/claude-code @openai/codex
 
-# Install takopi from fix branch
-RUN uv tool install git+https://github.com/asianviking/takopi.git@fix/chat-id-validation
+# Install takopi with upstream Telegram local-link handling fixes
+RUN uv tool install git+https://github.com/asianviking/takopi.git@v0.23.4
 
 # Persistent data mount point
 WORKDIR /data
